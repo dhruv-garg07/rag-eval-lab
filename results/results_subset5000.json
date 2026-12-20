@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "dataset": "BEIR FiQA-2018 (test split)",
+    "dataset_summary": "5,000 docs, 648 test queries",
+    "subset": 5000,
+    "seed": 42,
+    "config": {
+      "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "chunk_words": 100,
+      "candidate_depth": 100,
+      "rerank_depth": 50,
+      "rrf_k": 60,
+      "device": "mps",
+      "batch_size": 128,
+      "tuned_embed_model": "BAAI/bge-small-en-v1.5",
+      "tuned_chunk_words": 350,
+      "tuned_query_prefix": "Represent this sentence for searching relevant passages: "
+    },
+    "component_build_seconds": {
+      "dense": 12.283687332994305,
+      "bm25": 0.17604208301054314,
+      "reranker": 1.8628740409913007,
+      "dense_tuned": 20.38485704199411
+    },
+    "dense_chunks": 9828,
+    "environment": {
+      "python": "3.11.18",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "device": "mps",
+      "torch": "2.15.0",
+      "sentence_transformers": "6.3.0"
+    },
+    "total_runtime_seconds": 257.8664285839768
+  },
+  "results": [
+    {
+      "pipeline": "naive",
+      "description": "Fixed 100-word chunks + all-MiniLM-L6-v2, cosine top-k",
+      "metrics": {
+        "nDCG@10": 0.5907896679226127,
+        "Recall@10": 0.6671504421504423,
+        "Recall@50": 0.8235605658059365,
+        "MRR@10": 0.6724089996080737,
+        "num_queries": 648
+      },
+      "latency_ms_mean": 5.534207181892585,
+      "latency_ms_p50": 5.705458985175937,
+      "latency_ms_p95": 6.8869579990860075,
+      "index_seconds": 12.283687332994305
+    },
+    {
+      "pipeline": "bm25",
+      "description": "Okapi BM25 (k1=0.9, b=0.4) lexical baseline",
+      "metrics": {
+        "nDCG@10": 0.40929620620344337,
+        "Recall@10": 0.48043607626940943,
+        "Recall@50": 0.6447504955606808,
+        "MRR@10": 0.4874191651969428,
+        "num_queries": 648
+      },
+      "latency_ms_mean": 0.10475152404619564,
+      "latency_ms_p50": 0.10416700388304889,
+      "latency_ms_p95": 0.13895801384933293,
+      "index_seconds": 0.17604208301054314
+    },
+    {
+      "pipeline": "hybrid",
+      "description": "BM25 + dense, fused with Reciprocal Rank Fusion (k=60)",
+      "metrics": {
+        "nDCG@10": 0.5345413368707713,
+        "Recall@10": 0.5977096720152275,
+        "Recall@50": 0.8203284926664559,
+        "MRR@10": 0.6234739368998621,
+        "num_queries": 648
+      },
+      "latency_ms_mean": 6.535048420410919,
+      "latency_ms_p50": 6.470874999649823,
+      "latency_ms_p95": 7.754958001896739,
+      "index_seconds": 12.459729416004848
+    },
+    {
+      "pipeline": "hybrid+rerank",
+      "description": "Hybrid top-50 re-scored by cross-encoder ms-marco-MiniLM-L-6-v2",
+      "metrics": {
+        "nDCG@10": 0.5748167678326277,
+        "Recall@10": 0.6422759253777772,
+        "Recall@50": 0.8203284926664559,
+        "MRR@10": 0.6602672447579854,
+        "num_queries": 648
+      },
+      "latency_ms_mean": 160.38991364450655,
+      "latency_ms_p50": 160.37125000730157,
+      "latency_ms_p95": 161.6256250126753,
+      "index_seconds": 14.322603456996148
+    },
+    {
+      "pipeline": "tuned-dense",
+      "description": "bge-small-en-v1.5 (same 33M size class), query instruction, whole-passage chunks",
+      "metrics": {
+        "nDCG@10": 0.6029745673183946,
+        "Recall@10": 0.6688951266497564,
+        "Recall@50": 0.8398838729857251,
+        "MRR@10": 0.6863107485792671,
+        "num_queries": 648
+      },
+      "latency_ms_mean": 6.870055690263671,
+      "latency_ms_p50": 6.235165987163782,
+      "latency_ms_p95": 9.726874995976686,
+      "index_seconds": 20.38485704199411
+    },
+    {
+      "pipeline": "tuned-hybrid+rerank",
+      "description": "BM25 + tuned-dense via RRF, top-50 reranked by the cross-encoder",
+      "metrics": {
+        "nDCG@10": 0.5705620609813461,
+        "Recall@10": 0.63594876488395,
+        "Recall@50": 0.812586723119131,
+        "MRR@10": 0.6565672153635115,
+        "num_queries": 648
+      },
+      "latency_ms_mean": 163.28062412279075,
+      "latency_ms_p50": 162.98237501177937,
+      "latency_ms_p95": 164.96799999731593,
+      "index_seconds": 22.423773165995954
+    }
+  ]
+}

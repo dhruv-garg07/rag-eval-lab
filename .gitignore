@@ -1,0 +1,25 @@
+# data & models
+data/
+*.zip
+
+# environments / caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.cache/
+
+# secrets (none are needed, but never commit them)
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

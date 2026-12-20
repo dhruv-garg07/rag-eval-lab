@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval-lab"
+version = "0.1.0"
+description = "Measure naive vs tuned RAG retrieval (BM25, dense, hybrid RRF, cross-encoder rerank) on BEIR FiQA-2018."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy==2.4.6",
+    "torch==2.15.0",
+    "transformers==5.27.1",
+    "sentence-transformers==6.3.0",
+    "matplotlib==3.11.2",
+    "tqdm==4.70.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+rag-eval-lab = "rag_eval_lab.cli:main"
+
+[tool.setuptools]
+packages = ["rag_eval_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

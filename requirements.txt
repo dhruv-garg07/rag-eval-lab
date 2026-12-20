@@ -1,0 +1,9 @@
+# Pinned, tested with Python 3.11 on macOS arm64 (Apple M4 Pro).
+numpy==2.4.6
+torch==2.15.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+matplotlib==3.11.2
+tqdm==4.70.1
+# dev
+pytest==9.2.0
