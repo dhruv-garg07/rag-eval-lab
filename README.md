@@ -84,7 +84,7 @@ The ranking of the pipelines is almost the same as on the full corpus. The one d
 Requirements: Python 3.11 (the version tested; the pins in `requirements.txt` are what was run), about 2 GB of disk for dependencies and models, no GPU needed (Apple-silicon MPS and CUDA are used automatically when available).
 
 ```bash
-git clone <this repo> && cd rag-eval-lab
+git clone https://github.com/dhruv-garg07/rag-eval-lab.git && cd rag-eval-lab
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
